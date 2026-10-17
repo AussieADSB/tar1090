@@ -416,6 +416,9 @@ let aisTimeout = 1200;
 let droneJson = "";
 let droneRefresh = 1;
 
+let receiverNamesEnabled = 1;
+let receiverNamesRefresh = 60;
+
 let icaoFilter = null;
 let icaoBlacklist = null;
 

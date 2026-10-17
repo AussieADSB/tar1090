@@ -1,5 +1,5 @@
 "use strict";
-class DbOverrideloader {
+class DbOverrideLoader {
     constructor() {
         this.db = {
             request_count: 0,
@@ -108,4 +108,4 @@ class DbRequest extends UnwrappedPromise {
         this.bkey = bkey;
     }
 }
-window.dbOverrides = new DbOverrideloader();
+window.dbOverrides = new DbOverrideLoader();

@@ -2091,6 +2091,11 @@ function setIntervalTimers() {
         updateDrones();
     }
 
+    if (receiverNamesEnabled) {
+        timers.receiverNames = setInterval(updateReceiverNames, receiverNamesRefresh * 1000);
+        updateReceiverNames();
+    }
+
     timersActive = true;
 
     fetchData();
@@ -2258,6 +2263,24 @@ function processBoat(feature, now, last) {
     //console.log(ac);
 
     plane.updateData(now, last, ac, false);
+}
+
+function updateReceiverNames() {
+    let req = jQuery.ajax({
+        url: 'data/receiver_names.json',
+        dataType: 'json'
+    });
+
+    req.done(function(data) {
+        const receiverNamesMap = new Map();
+        for (let i in data) {
+            receiverNamesMap.set(data[i][0], data[i][1]);
+        }
+        g.receiverNames = receiverNamesMap;
+    });
+    req.fail(function(jqxhr, status, error) {
+        console.error("Failed to fetch receiver names: " + error);
+    });
 }
 
 let djson;
@@ -3531,7 +3554,8 @@ function refreshSelected() {
         jQuery('#selected_ownop').updateText("");
 
     if (selected.rId && show_rId) {
-        jQuery('#receiver_id').updateText(selected.rId);
+        const rText = (receiverNamesEnabled && g.receiverNames) ? g.receiverNames.get(selected.rId) || selected.rId : selected.rId;
+        jQuery('#receiver_id').updateText(rText);
         jQuery('#receiver_id_div').removeClass('hidden');
     } else {
         jQuery('#receiver_id_div').addClass('hidden');

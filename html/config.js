@@ -399,6 +399,9 @@ askLocation = true;  // requires https for geolocation (browsers require it)
 // droneJson = "";
 // droneRefresh = 1;
 
+// receiverNamesEnabled = 1;
+// receiverNamesRefresh = 60; // refresh interval in seconds
+
 // icaoFilter = [ "123456", "888888" ]; // only show these icaos
 // icaoBlacklist = [ "123456", "888888" ]; // never show these icaos
 

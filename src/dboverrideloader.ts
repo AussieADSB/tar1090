@@ -1,4 +1,4 @@
-class DbOverrideloader {
+class DbOverrideLoader {
     db = {
         request_count: 0,
         request_queue: [] as DbRequest[],
@@ -137,4 +137,4 @@ class DbRequest extends UnwrappedPromise<any> {
     }
 }
 
-window.dbOverrides = new DbOverrideloader();
+window.dbOverrides = new DbOverrideLoader();

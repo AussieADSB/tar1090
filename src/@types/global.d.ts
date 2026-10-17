@@ -4,6 +4,7 @@ declare var g: {
     planes: { [key: string]: any };
     planesOrdered: any[];
     aiscatcherLayer: ol.layer.Vector;
+    receiverNames: Map<string, string>;
 };
 
 declare var OLMap: ol.Map;
@@ -37,7 +38,7 @@ declare namespace ol {
 interface Window {
     layersManager: LayersManager;
     aircraftViews: AircraftViews;
-    dbOverrides: DbOverrideloader;
+    dbOverrides: DbOverrideLoader;
     airspacesLayer: AirspacesLayer;
     taxiwayMarkersLayer: TaxiwayMarkersLayer;
     gateMarkersLayer: GateMarkersLayer;
