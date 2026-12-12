@@ -31,11 +31,21 @@ html, body {
     padding: calc( 0px * var(--SCALE));
     background: var(--BGCOLOR1);
     background-color: var(--BGCOLOR1);
-    font-family: "Helvetica Neue", Helvetica, Verdana, sans-serif;
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Verdana, sans-serif;
     font-size: var(--FS2);
     overflow: hidden;
     height: 100%;
     color: var(--TXTCOLOR2);
+}
+
+.ui-widget {
+    font-family: inherit;
+}
+.ui-widget input,
+.ui-widget select,
+.ui-widget textarea,
+.ui-widget button {
+    font-family: inherit;
 }
 
 select {
@@ -47,6 +57,17 @@ select {
     font-size: var(--FS2);
     white-space: nowrap;
     cursor: default;
+    border-collapse: collapse;
+}
+
+#planesTable tbody td, #most-watched-container table td {
+    padding: calc(2px * var(--SCALE)) calc(4px * var(--SCALE));
+    cursor: pointer;
+    border: 2px solid var(--BGCOLOR2);
+}
+
+#planesTable tbody>tr:hover, #most-watched-container table>tr:hover {
+    filter: brightness(1.1);
 }
 
 #layout_container {
@@ -286,18 +307,12 @@ select {
 
 
 .aircraft_table_header {
-    background-color: var(--ACCENT);
-    color: #FFFFFF;
     cursor: pointer;
     position: sticky;
     top: 0;
     z-index: 10;
-    box-shadow:
-        0 -2px 2px -1px rgba(0, 0, 0, 0.5),
-        0 2px 2px -1px rgba(0, 0, 0, 0.7);
 }
 .aircraft_table_header td {
-    font-size: smaller;
     padding: calc( 5px * var(--SCALE));
     text-align: center;
 }
@@ -307,13 +322,12 @@ select {
 }
 
 .icaoCodeColumn {
-    font-family: monospace;
+    font-family: "Roboto Mono", monospace;
     text-transform: uppercase;
 }
 
 .plane_table_row {
     cursor: default;
-    height: var(--FS2);
 }
 
 .hidden { display: none; }
@@ -341,24 +355,34 @@ select {
     height:  calc(15px * var(--SCALE));
     color:var(--TXTCOLOR2);
     background-color: var(--BGCOLOR2);
-    border-color: var(--BGCOLOR1);
 }
 .searchInput {
     width:  calc(100px * var(--SCALE));
     height:  calc(15px * var(--SCALE));
     color:var(--TXTCOLOR2);
     background-color: var(--BGCOLOR2);
-    border-color: var(--BGCOLOR1);
 }
 
 .formButton {
     font-size: var(--FS2);
     color:var(--TXTCOLOR2);
     background-color: var(--BGCOLOR2);
-    border-color: var(--BGCOLOR1);
+    border: 1px outset var(--TXTCOLOR3);
+    cursor: pointer;
+}
+.formButton:hover {
+    background-color: var(--BGCOLOR1);
+}
+.formButton:active {
+    background-color: var(--BGCOLOR1);
+    border: 1px inset var(--TXTCOLOR3);
 }
 .formButton:disabled {
     color:var(--TXTCOLOR3);
+}
+
+#tab-search-table form, #tab-filters form {
+    margin-bottom: calc(4px * var(--SCALE));
 }
 
 select.error, textarea.error, input.error {
@@ -535,7 +559,7 @@ select.error, textarea.error, input.error {
 }
 
 .highlightedTitle {
-    border-bottom: calc( 1px * var(--SCALE)) solid #67b6c3;
+    border-bottom: calc( 1px * var(--SCALE)) solid var(--TXTCOLOR3);
     display: inline-block;
     width: 90%;
 }
@@ -544,7 +568,6 @@ select.error, textarea.error, input.error {
     font-size: calc( 22px * var(--SCALE));
     line-height: calc( 24px * var(--SCALE));
     color: var(--TXTCOLOR1);
-    font-weight: lighter;
 }
 
 .identMedium {
@@ -618,6 +641,7 @@ table.infoSectionTable tr td {
 .infoBlockTitleText {
     font-weight: bold;
     color:var(--TXTCOLOR3);
+    margin-bottom: calc(2px * var(--SCALE));
 }
 
 
@@ -774,17 +798,19 @@ table.infoSectionTable tr td {
 
 .ui-tabs .ui-tabs-panel {
     padding: 1em 0.5em;
+    background-color: var(--BGCOLOR1);
+    border: 2px solid var(--BGCOLOR2);
+    border-top: none;
 }
 .ui-tabs .ui-tabs-nav {
-    padding: 2px;
-    margin: 1px;
-    margin-bottom: 1px;
+    padding: 2px 2px 0;
+}
+.ui-tabs .ui-tabs-nav li.ui-tab {
+    background: color-mix(var(--BGCOLOR1), var(--BGCOLOR2) 50%);
 }
 .ui-tabs .ui-tabs-nav li.ui-tabs-active {
     padding-bottom: 0px;
-}
-.ui-corner-all, .ui-corner-top, .ui-corner-right, .ui-corner-tr {
-    border-radius: 3px;
+    background-color: var(--BGCOLOR1);
 }
 
 .buttonFilter {
@@ -813,6 +839,7 @@ table.infoSectionTable tr td {
 }
 
 #sortableColumns {
+    display: inline-block;
     list-style-type: none;
     margin: 0;
     padding: 0;
@@ -869,6 +896,7 @@ table.infoSectionTable tr td {
 
 input{
   color:var(--TXTCOLOR1);
+  border: 1px solid var(--TXTCOLOR3);
 }
 #histDatePicker{
   background: var(--BGCOLOR1);
@@ -942,14 +970,7 @@ input{
     width: 100%;
     font-size: var(--FS2);
     white-space: nowrap;
-}
-
-#most-watched-container table td {
-    cursor: pointer;
-}
-
-#most-watched-container table>tr:hover {
-    background-color: #555 !important;
+    border-collapse: collapse;
 }
 
 #most-watched-title {

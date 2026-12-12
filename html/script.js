@@ -2983,10 +2983,10 @@ function initMap() {
                 root.style.setProperty("--TXTCOLOR2","#D8D8D8");
                 root.style.setProperty("--TXTCOLOR3","#a8a8a8");
                 //invert the "x" images
-                jQuery(".infoblockCloseBox").css('filter','invert(100%)');
-                jQuery(".infoblockCloseBox").css(' -webkit-filter','invert(100%)');
-                jQuery(".settingsCloseBox").css('filter','invert(100%)');
-                jQuery(".settingsCloseBox").css(' -webkit-filter','invert(100%)');
+                jQuery(".infoblockCloseBox").css('filter','invert(100%) grayscale(1)');
+                jQuery(".infoblockCloseBox").css(' -webkit-filter','invert(100%) grayscale(1)');
+                jQuery(".settingsCloseBox").css('filter','invert(100%) grayscale(1)');
+                jQuery(".settingsCloseBox").css(' -webkit-filter','invert(100%) grayscale(1)');
                 tableColors = tableColorsDark;
             } else {
                 root.style.setProperty("--BGCOLOR1", '#F8F8F8');
