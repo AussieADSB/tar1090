@@ -12,10 +12,12 @@ class LayersManager {
         window.airspacesLayer.addLayers();
         // @ts-ignore
         layers.push(new ol.layer.Group({ name: 'airports', title: 'Airports' }));
+        window.airportsLayer.addLayers();
         window.taxiwayMarkersLayer.addLayers();
         window.gateMarkersLayer.addLayers();
         window.ifrWaypointsLayer.addLayers();
         window.vfrWaypointsLayer.addLayers();
+        window.navaidsLayer.addLayers();
         // Reverse the order of the layers so newer layers are at the bottom of the layer switcher
         layers.getArray().reverse();
     }
@@ -25,6 +27,7 @@ class LayersManager {
      */
     initCustomLayers() {
         window.airspacesLayer.mapInit();
+        window.airportsLayer.mapInit();
     }
 }
 exports.LayersManager = LayersManager;

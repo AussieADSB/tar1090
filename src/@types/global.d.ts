@@ -40,8 +40,10 @@ interface Window {
     aircraftViews: AircraftViews;
     dbOverrides: DbOverrideLoader;
     airspacesLayer: AirspacesLayer;
+    airportsLayer: AirportsLayer;
     taxiwayMarkersLayer: TaxiwayMarkersLayer;
     gateMarkersLayer: GateMarkersLayer;
     ifrWaypointsLayer: IFRWaypointsLayer;
     vfrWaypointsLayer: VFRWaypointsLayer;
+    navaidsLayer: NavaidsLayer;
 }

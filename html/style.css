@@ -1025,6 +1025,46 @@ input{
     opacity: 0;
 }
 
+.map-feature-tooltip {
+    position: fixed;
+    display: none;
+    pointer-events: none;
+    z-index: 10000;
+    background: var(--BGCOLOR1);
+    color: var(--TXTCOLOR2);
+    padding: 4px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.airport-popup {
+    position: relative;
+    min-width: 150px;
+    max-width: 300px;
+    padding: 8px 26px 8px 8px;
+    border: 1px solid var(--BGCOLOR2);
+    border-radius: 3px;
+    background: var(--BGCOLOR1);
+    color: var(--TXTCOLOR2);
+    font-size: var(--FS2);
+}
+
+.airport-popup a {
+    color: var(--TXTCOLOR1);
+}
+
+.airport-popup-close {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--TXTCOLOR2);
+    font-size: 18px;
+    cursor: pointer;
+}
+
 #airspaces-popup-content {
     max-width: 500px;
     background-color: white;

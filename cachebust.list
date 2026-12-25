@@ -1,9 +1,11 @@
 images/sprites.png
 layers/airspaces.js
+layers/airports.js
 layers/taxiway-markers.js
 layers/gate-markers.js
 layers/ifr-waypoints.js
 layers/vfr-waypoints.js
+layers/navaids.js
 aircraft-views.js
 dboverrideloader.js
 airspaces-enums.js
