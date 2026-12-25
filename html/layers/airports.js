@@ -141,7 +141,9 @@ class AirportsLayer {
         const icao = feature.get('icao');
         if (icao) {
             const link = document.createElement('a');
-            link.href = '/airportinfo/' + encodeURIComponent(icao);
+            const hostParts = window.location.hostname.split('.');
+            const baseHost = hostParts.length > 2 ? hostParts.slice(1).join('.') : window.location.hostname;
+            link.href = window.location.protocol + '//' + baseHost + '/airportinfo/' + encodeURIComponent(icao);
             link.textContent = 'Airport Info Page';
             link.target = '_blank';
             this.popupContent.appendChild(document.createElement('br'));
