@@ -4,12 +4,12 @@ class AirspacesLayer {
     private airspaceStatus: { [p: string]: AussieADSB.Website.Models.Airspaces.AirspaceGroup<AussieADSB.Website.Models.Airspaces.Airspace>[] } = {};
 
     private layerUrls: { [TKey in AirspaceCategory]: string } = {
-        [AirspaceCategory.C]: "/layers/ClassCAirspaces_09JUL2026.geojson",
-        [AirspaceCategory.D]: "/layers/ClassDAirspaces_09JUL2026.geojson",
-        [AirspaceCategory.E]: "/layers/ClassEAirspaces_09JUL2026.geojson",
-        [AirspaceCategory.R]: "/layers/ClassRAirspaces_09JUL2026.geojson",
-        [AirspaceCategory.Q]: "/layers/ClassQAirspaces_09JUL2026.geojson",
-        [AirspaceCategory.CTR]: "/layers/CTRAirspaces_09JUL2026.geojson"
+        [AirspaceCategory.C]: "/layers/ClassCAirspaces_26NOV2026.geojson",
+        [AirspaceCategory.D]: "/layers/ClassDAirspaces_26NOV2026.geojson",
+        [AirspaceCategory.E]: "/layers/ClassEAirspaces_26NOV2026.geojson",
+        [AirspaceCategory.R]: "/layers/ClassRAirspaces_26NOV2026.geojson",
+        [AirspaceCategory.Q]: "/layers/ClassQAirspaces_26NOV2026.geojson",
+        [AirspaceCategory.CTR]: "/layers/ClassCTRAirspaces_26NOV2026.geojson"
     }
 
     private popupContainer: HTMLElement | undefined;
@@ -51,12 +51,12 @@ class AirspacesLayer {
 
     public addLayers() {
         let airspacesLayers = new ol.Collection<ol.layer.Base>();
-        airspacesLayers.push(this.addKMLLayer(AirspaceCategory.E, "class_e_airspaces", "Class E"));
-        airspacesLayers.push(this.addKMLLayer(AirspaceCategory.D, "class_d_airspaces", "Class D"));
-        airspacesLayers.push(this.addKMLLayer(AirspaceCategory.C, "class_c_airspaces", "Class C"));
-        airspacesLayers.push(this.addKMLLayer(AirspaceCategory.CTR, "ctr_airspaces", "Control Zones"))
-        airspacesLayers.push(this.addKMLLayer(AirspaceCategory.Q, "class_q_airspaces", "Danger"))
-        airspacesLayers.push(this.addKMLLayer(AirspaceCategory.R, "class_r_airspaces", "Restricted"))
+        airspacesLayers.push(this.addAirspacesLayer(AirspaceCategory.E, "class_e_airspaces", "Class E"));
+        airspacesLayers.push(this.addAirspacesLayer(AirspaceCategory.D, "class_d_airspaces", "Class D"));
+        airspacesLayers.push(this.addAirspacesLayer(AirspaceCategory.C, "class_c_airspaces", "Class C"));
+        airspacesLayers.push(this.addAirspacesLayer(AirspaceCategory.CTR, "ctr_airspaces", "Control Zones"))
+        airspacesLayers.push(this.addAirspacesLayer(AirspaceCategory.Q, "class_q_airspaces", "Danger"))
+        airspacesLayers.push(this.addAirspacesLayer(AirspaceCategory.R, "class_r_airspaces", "Restricted"))
 
         layers.push(new ol.layer.Group({
             // @ts-ignore
@@ -123,7 +123,7 @@ class AirspacesLayer {
         });
     }
 
-    private addKMLLayer(layerId: AirspaceCategory, name: string, title: string) {
+    private addAirspacesLayer(layerId: AirspaceCategory, name: string, title: string) {
         const layer = new ol.layer.Vector({
             source: new ol.source.Vector({
                 url: this.layerUrls[layerId],
@@ -386,8 +386,8 @@ class AirspacesLayer {
         return alt;
     }
 
-    private parseProperties(kmlLayer: ol.layer.Vector) {
-        kmlLayer.getSource().forEachFeature((feature: ol.Feature) => {
+    private parseProperties(layer: ol.layer.Vector) {
+        layer.getSource().forEachFeature((feature: ol.Feature) => {
             const featureName = feature.get("name");
 
             const bracketIndex = featureName.indexOf("[");
